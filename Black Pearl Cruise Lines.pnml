@@ -1,0 +1,892 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<pnml>
+  <net type="http://www.yasper.org/specs/epnml-1.1" id="do1">
+    <name>
+      <text>i2</text>
+    </name>
+    <toolspecific tool="Yasper" version="1.2.4020.34351">
+      <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+        <role id="rl1">
+          <name>
+            <text>OperatoreFrontOffice1</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl2">
+          <name>
+            <text>OperatoreFrontOffice2</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl3">
+          <name>
+            <text>OperatoreFrontOffice3</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl4">
+          <name>
+            <text>OperatoreFrontOffice4</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl6">
+          <name>
+            <text>Stivatore1</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl14">
+          <name>
+            <text>OperatoreFrontOffice5</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl15">
+          <name>
+            <text>Capitano</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl16">
+          <name>
+            <text>Contabile</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl17">
+          <name>
+            <text>OperatoreFrontOffice6</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl18">
+          <name>
+            <text>Responsabile</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl19">
+          <name>
+            <text>OperatoreFrontOffice7</text>
+          </name>
+          <actor />
+        </role>
+        <role id="rl20">
+          <name>
+            <text>Stivatore2</text>
+          </name>
+          <actor />
+        </role>
+      </roles>
+    </toolspecific>
+    <place id="pl1">
+      <name>
+        <text>a1</text>
+      </name>
+      <graphics>
+        <position x="103" y="332" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl9">
+      <name>
+        <text>c3</text>
+      </name>
+      <graphics>
+        <position x="384" y="236" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl12">
+      <name>
+        <text>f1</text>
+      </name>
+      <graphics>
+        <position x="1124" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl6">
+      <name>
+        <text>c4</text>
+      </name>
+      <graphics>
+        <position x="445" y="329" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl10">
+      <name>
+        <text>c1</text>
+      </name>
+      <graphics>
+        <position x="330" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl14">
+      <name>
+        <text>b1</text>
+      </name>
+      <graphics>
+        <position x="210" y="332" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl16">
+      <name>
+        <text>d1</text>
+      </name>
+      <graphics>
+        <position x="726" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl17">
+      <name>
+        <text>d3</text>
+      </name>
+      <graphics>
+        <position x="794" y="188" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl19">
+      <name>
+        <text>d2</text>
+      </name>
+      <graphics>
+        <position x="868" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl21">
+      <name>
+        <text>e1</text>
+      </name>
+      <graphics>
+        <position x="997" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl27">
+      <name>
+        <text>h1</text>
+      </name>
+      <graphics>
+        <position x="1473" y="255" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl28">
+      <name>
+        <text>h2</text>
+      </name>
+      <graphics>
+        <position x="1478" y="387" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl29">
+      <name>
+        <text>i1</text>
+      </name>
+      <graphics>
+        <position x="1614" y="255" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl30">
+      <name>
+        <text>i2</text>
+      </name>
+      <graphics>
+        <position x="1629" y="387" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl3">
+      <name>
+        <text>g2</text>
+      </name>
+      <graphics>
+        <position x="1349" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl2">
+      <name>
+        <text>c6</text>
+      </name>
+      <graphics>
+        <position x="496" y="402" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl5">
+      <name>
+        <text>c7</text>
+      </name>
+      <graphics>
+        <position x="564" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl8">
+      <name>
+        <text>c5</text>
+      </name>
+      <graphics>
+        <position x="497" y="236" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl11">
+      <name>
+        <text>f2</text>
+      </name>
+      <graphics>
+        <position x="1290" y="247" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl18">
+      <name>
+        <text>l1</text>
+      </name>
+      <graphics>
+        <position x="1509" y="145" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl20">
+      <name>
+        <text>m1</text>
+      </name>
+      <graphics>
+        <position x="1733" y="329" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl22">
+      <name>
+        <text>m2</text>
+      </name>
+      <graphics>
+        <position x="1856" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <place id="pl7">
+      <name>
+        <text>g1</text>
+      </name>
+      <graphics>
+        <position x="1226" y="330" />
+        <dimension x="20" y="20" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <tokenCaseSensitive xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </tokenCaseSensitive>
+      </toolspecific>
+    </place>
+    <transition id="tr1">
+      <name>
+        <text>NUOVA SPEDIZONE</text>
+      </name>
+      <graphics>
+        <position x="44" y="332" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <emitor xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </emitor>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>10</text>
+          </mean>
+          <deviation>
+            <text>10</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr2">
+      <name>
+        <text>ORDINE EVASO</text>
+      </name>
+      <graphics>
+        <position x="1920" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <collector xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <text>true</text>
+        </collector>
+      </toolspecific>
+    </transition>
+    <transition id="tr4">
+      <name>
+        <text>A - Richiesta di Trasporto</text>
+      </name>
+      <graphics>
+        <position x="160" y="332" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl1" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>5</text>
+          </mean>
+          <deviation>
+            <text>5</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr7">
+      <name>
+        <text>E - Pianifica Rotta </text>
+      </name>
+      <graphics>
+        <position x="925" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl15" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>10</text>
+          </mean>
+          <deviation>
+            <text>10</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr8">
+      <name>
+        <text>p1</text>
+      </name>
+      <graphics>
+        <position x="382" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <type>
+        <text>XOR</text>
+      </type>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <connectionWeights xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <connectionWeight connection="pl9">
+            <weight>
+              <text>6</text>
+            </weight>
+          </connectionWeight>
+        </connectionWeights>
+      </toolspecific>
+    </transition>
+    <transition id="tr9">
+      <name>
+        <text>F - Prepara Fattura</text>
+      </name>
+      <graphics>
+        <position x="1058" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl16" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>5</text>
+          </mean>
+          <deviation>
+            <text>5</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr12">
+      <name>
+        <text>B - Identificazione Cliente</text>
+      </name>
+      <graphics>
+        <position x="262" y="332" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl2" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>3</text>
+          </mean>
+          <deviation>
+            <text>3</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr13">
+      <name>
+        <text>C-1 Sped Assicurata</text>
+      </name>
+      <graphics>
+        <position x="441" y="236" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl3" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>3</text>
+          </mean>
+          <deviation>
+            <text>3</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr15">
+      <name>
+        <text>p4</text>
+      </name>
+      <graphics>
+        <position x="1287" y="331" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <type>
+        <text>XOR</text>
+      </type>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <connectionWeights xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <connectionWeight connection="pl3">
+            <weight>
+              <text>9</text>
+            </weight>
+          </connectionWeight>
+        </connectionWeights>
+      </toolspecific>
+    </transition>
+    <transition id="tr18">
+      <name>
+        <text>I2 - Spedizione</text>
+      </name>
+      <graphics>
+        <position x="1543" y="387" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl20" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>5</text>
+          </mean>
+          <deviation>
+            <text>5</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr3">
+      <name>
+        <text>D - Verifica Spazio Stiva</text>
+      </name>
+      <graphics>
+        <position x="666" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl6" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>5</text>
+          </mean>
+          <deviation>
+            <text>5</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr5">
+      <name>
+        <text>H - Carico Accettato</text>
+      </name>
+      <graphics>
+        <position x="1421" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl18" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>3</text>
+          </mean>
+          <deviation>
+            <text>3</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr14">
+      <name>
+        <text>p3</text>
+      </name>
+      <graphics>
+        <position x="793" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <type>
+        <text>XOR</text>
+      </type>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <connectionWeights xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <connectionWeight connection="pl19">
+            <weight>
+              <text>8</text>
+            </weight>
+          </connectionWeight>
+        </connectionWeights>
+      </toolspecific>
+    </transition>
+    <transition id="tr17">
+      <name>
+        <text>I1 -Notifica Partenza Spedizione</text>
+      </name>
+      <graphics>
+        <position x="1537" y="255" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl19" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>3</text>
+          </mean>
+          <deviation>
+            <text>3</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr11">
+      <name>
+        <text>p2</text>
+      </name>
+      <graphics>
+        <position x="497" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <type>
+        <text>XOR</text>
+      </type>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <connectionWeights xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <connectionWeight connection="pl2">
+            <weight>
+              <text>8</text>
+            </weight>
+          </connectionWeight>
+        </connectionWeights>
+      </toolspecific>
+    </transition>
+    <transition id="tr16">
+      <name>
+        <text>C -2 Sconto fedeltà</text>
+      </name>
+      <graphics>
+        <position x="565" y="400" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl4" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>3</text>
+          </mean>
+          <deviation>
+            <text>3</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr19">
+      <name>
+        <text>L- Carico Rifiutato</text>
+      </name>
+      <graphics>
+        <position x="1356" y="146" />
+        <dimension x="32" y="32" />
+      </graphics>
+    </transition>
+    <transition id="tr20">
+      <graphics>
+        <position x="1793" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <type>
+        <text>XOR</text>
+      </type>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <connectionWeights xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec" />
+      </toolspecific>
+    </transition>
+    <transition id="tr21">
+      <name>
+        <text>M - Spedizione Partita</text>
+      </name>
+      <graphics>
+        <position x="1681" y="329" />
+        <dimension x="32" y="32" />
+      </graphics>
+    </transition>
+    <transition id="tr10">
+      <name>
+        <text>D-1 Pianifica Nuova Data</text>
+      </name>
+      <graphics>
+        <position x="693" y="188" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl14" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>5</text>
+          </mean>
+          <deviation>
+            <text>5</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <transition id="tr22">
+      <name>
+        <text>G - Verifica Pagamento</text>
+      </name>
+      <graphics>
+        <position x="1180" y="330" />
+        <dimension x="32" y="32" />
+      </graphics>
+      <toolspecific tool="Yasper" version="1.2.4020.34351">
+        <roles xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <role ref="rl17" />
+        </roles>
+        <processingTime xmlns="http://www.yasper.org/specs/epnml-1.1/toolspec">
+          <mean>
+            <text>5</text>
+          </mean>
+          <deviation>
+            <text>5</text>
+          </deviation>
+        </processingTime>
+      </toolspecific>
+    </transition>
+    <arc id="a1" source="tr1" target="pl1" />
+    <arc id="a10" source="tr8" target="pl9" />
+    <arc id="a11" source="pl9" target="tr13" />
+    <arc id="a12" source="tr9" target="pl12" />
+    <arc id="a14" source="pl1" target="tr4" />
+    <arc id="a17" source="pl10" target="tr8" />
+    <arc id="a18" source="tr4" target="pl14" />
+    <arc id="a19" source="pl14" target="tr12" />
+    <arc id="a20" source="tr12" target="pl10" />
+    <arc id="a21" source="tr3" target="pl16" />
+    <arc id="a22" source="pl16" target="tr14" />
+    <arc id="a23" source="tr14" target="pl17">
+      <name>
+        <text>ripianifica</text>
+      </name>
+    </arc>
+    <arc id="a27" source="tr14" target="pl19">
+      <name>
+        <text>si</text>
+      </name>
+    </arc>
+    <arc id="a28" source="pl19" target="tr7" />
+    <arc id="a29" source="tr7" target="pl21" />
+    <arc id="a30" source="pl21" target="tr9" />
+    <arc id="a31" source="tr5" target="pl27" />
+    <arc id="a32" source="pl27" target="tr17" />
+    <arc id="a33" source="tr5" target="pl28" />
+    <arc id="a34" source="pl28" target="tr18" />
+    <arc id="a36" source="tr17" target="pl29" />
+    <arc id="a38" source="tr18" target="pl30" />
+    <arc id="a40" source="tr15" target="pl3" />
+    <arc id="a42" source="pl3" target="tr5" />
+    <arc id="a43" source="tr11" target="pl2" />
+    <arc id="a44" source="pl2" target="tr16" />
+    <arc id="a48" source="tr16" target="pl5" />
+    <arc id="a50" source="pl6" target="tr11" />
+    <arc id="a51" source="pl5" target="tr3" />
+    <arc id="a52" source="tr8" target="pl6" />
+    <arc id="a60" source="tr11" target="pl5" />
+    <arc id="a80" source="tr13" target="pl8" />
+    <arc id="a81" source="pl8" target="tr11" />
+    <arc id="a82" source="pl11" target="tr19" />
+    <arc id="a83" source="tr19" target="pl18" />
+    <arc id="a84" source="pl18" target="tr20">
+      <graphics>
+        <position x="1791" y="143" />
+      </graphics>
+    </arc>
+    <arc id="a85" source="pl29" target="tr21" />
+    <arc id="a86" source="pl30" target="tr21" />
+    <arc id="a87" source="tr21" target="pl20" />
+    <arc id="a88" source="pl20" target="tr20" />
+    <arc id="a89" source="tr20" target="pl22" />
+    <arc id="a90" source="pl22" target="tr2" />
+    <arc id="a91" source="tr15" target="pl11" />
+    <arc id="a92" source="pl17" target="tr10" />
+    <arc id="a93" source="pl12" target="tr22" />
+    <arc id="a94" source="tr22" target="pl7" />
+    <arc id="a96" source="pl7" target="tr15" />
+    <arc id="a97" source="tr10" target="pl5">
+      <graphics>
+        <position x="564" y="187" />
+      </graphics>
+    </arc>
+    <arc id="a98" source="tr14" target="pl11">
+      <name>
+        <text>no</text>
+      </name>
+      <graphics>
+        <position x="875" y="247" />
+      </graphics>
+    </arc>
+  </net>
+</pnml>

@@ -1,0 +1,1513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<specificationSet xmlns="http://www.yawlfoundation.org/yawlschema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="4.0" xsi:schemaLocation="http://www.yawlfoundation.org/yawlschema http://www.yawlfoundation.org/yawlschema/YAWL_Schema4.0.xsd">
+  <specification uri="Navi_Merci">
+    <name>SellGoods</name>
+    <documentation>Navi Merci</documentation>
+    <metaData>
+      <title>SellGoods</title>
+      <creator>igp</creator>
+      <description>Navi Merci</description>
+      <coverage>5.0.805</coverage>
+      <version>0.81</version>
+      <persistent>false</persistent>
+      <identifier>UID_a62eb408-e2d4-4463-9e15-4d1a91b06f58</identifier>
+    </metaData>
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" />
+    <decomposition id="Navi_Merci" isRootNet="true" xsi:type="NetFactsType">
+      <localVariable>
+        <index>0</index>
+        <name>Partita_Iva_Ordine</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>1</index>
+        <name>Nome_Prodotto_Ordine</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>2</index>
+        <name>Quantità_Prodotto_Ordine</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>0</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>3</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>4</index>
+        <name>Nuovo_Cliente</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>5</index>
+        <name>Spedizione_Assicurata</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>6</index>
+        <name>PercentualeExtra_Spedizione</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>0</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>7</index>
+        <name>Percentuale_Sconto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>0</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>8</index>
+        <name>Spazio_Disponibile</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>9</index>
+        <name>Data_Spedizione</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>10</index>
+        <name>Data_Consegna_Merce</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>11</index>
+        <name>Accetta_Ripianificazione</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>12</index>
+        <name>Importo_Da_Pagare</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>0</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>13</index>
+        <name>Pagamento_Ricevuto</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>false</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>14</index>
+        <name>Nuova_Data_Spedizione</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue>1900-01-01</initialValue>
+      </localVariable>
+      <localVariable>
+        <index>15</index>
+        <name>E-Mail_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <localVariable>
+        <index>16</index>
+        <name>Orario_Carico_Stiva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <initialValue />
+      </localVariable>
+      <processControlElements>
+        <inputCondition id="InputCondition">
+          <flowsInto>
+            <nextElementRef id="A_Richiesta_Trasporto" />
+          </flowsInto>
+        </inputCondition>
+        <task id="A_Richiesta_Trasporto">
+          <name>A_Richiesta_Trasporto</name>
+          <flowsInto>
+            <nextElementRef id="B_Identificazione_Cliente" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="and" />
+          <split code="xor" />
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Nome_Prodotto_Ordine&gt;{/A_Richiesta_Trasporto/Nome_Prodotto/text()}&lt;/Nome_Prodotto_Ordine&gt;" />
+              <mapsTo>Nome_Prodotto_Ordine</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Data_Spedizione&gt;{/A_Richiesta_Trasporto/Data_Spedizione/text()}&lt;/Data_Spedizione&gt;" />
+              <mapsTo>Data_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Spedizione_Assicurata&gt;{/A_Richiesta_Trasporto/Spedizione_Assicurata/text()}&lt;/Spedizione_Assicurata&gt;" />
+              <mapsTo>Spedizione_Assicurata</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Indirizzo_Spedizione&gt;{/A_Richiesta_Trasporto/Indirizzo_Spedizione/text()}&lt;/Indirizzo_Spedizione&gt;" />
+              <mapsTo>Indirizzo_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Partita_Iva_Ordine&gt;{/A_Richiesta_Trasporto/Partita_Iva/text()}&lt;/Partita_Iva_Ordine&gt;" />
+              <mapsTo>Partita_Iva_Ordine</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Quantità_Prodotto_Ordine&gt;{/A_Richiesta_Trasporto/Quantità_Prodotto/text()}&lt;/Quantità_Prodotto_Ordine&gt;" />
+              <mapsTo>Quantità_Prodotto_Ordine</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="A_Richiesta_Trasporto" />
+        </task>
+        <task id="B_Identificazione_Cliente">
+          <name>B_Identificazione_Cliente</name>
+          <flowsInto>
+            <nextElementRef id="D_Sconto_Fedeltà" />
+            <predicate>/Navi_Merci/Nuovo_Cliente/text()='false'</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="C_Spedizione_Assicurata" />
+            <predicate>/Navi_Merci/Spedizione_Assicurata/text()='true'</predicate>
+            <isDefaultFlow />
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="E_Verifica_Spazio_Stiva" />
+            <predicate>true()</predicate>
+          </flowsInto>
+          <join code="xor" />
+          <split code="or" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Partita_Iva&gt;{/Navi_Merci/Partita_Iva_Ordine/text()}&lt;/Partita_Iva&gt;" />
+              <mapsTo>Partita_Iva</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Nuovo_Cliente&gt;{/B_Identificazione_Cliente/Nuovo_Cliente/text()}&lt;/Nuovo_Cliente&gt;" />
+              <mapsTo>Nuovo_Cliente</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="B_Identificazione_Cliente" />
+        </task>
+        <task id="C_Spedizione_Assicurata">
+          <name>C_Spedizione_Assicurata</name>
+          <flowsInto>
+            <nextElementRef id="E_Verifica_Spazio_Stiva" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;PercentualeExtra_Spedizione&gt;{/C_Spedizione_Assicurata/PercentualeExtra_Spedizione/text()}&lt;/PercentualeExtra_Spedizione&gt;" />
+              <mapsTo>PercentualeExtra_Spedizione</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="C_Spedizione_Assicurata" />
+        </task>
+        <task id="D_Sconto_Fedeltà">
+          <name>D_Sconto_Fedeltà</name>
+          <flowsInto>
+            <nextElementRef id="E_Verifica_Spazio_Stiva" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Percentuale_Sconto&gt;{/D_Sconto_Fedeltà/Percentuale_Sconto/text()}&lt;/Percentuale_Sconto&gt;" />
+              <mapsTo>Percentuale_Sconto</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="D_Sconto_Fedeltà" />
+        </task>
+        <task id="E_Verifica_Spazio_Stiva">
+          <name>E_Verifica_Spazio_Stiva</name>
+          <flowsInto>
+            <nextElementRef id="F_Ripianifica_Richiesta" />
+            <isDefaultFlow />
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="G_Pianifica_Rotta" />
+            <predicate ordering="0">/Navi_Merci/Spazio_Disponibile/text()='true'</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="L_Rifiuta_Carico" />
+            <predicate ordering="1">/Navi_Merci/Accetta_Ripianificazione/text()='false'</predicate>
+          </flowsInto>
+          <join code="or" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Nuova_Data_Spedizione&gt;{/Navi_Merci/Nuova_Data_Spedizione/text()}&lt;/Nuova_Data_Spedizione&gt;" />
+              <mapsTo>Nuova_Data_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Data_Spedizione&gt;{/Navi_Merci/Data_Spedizione/text()}&lt;/Data_Spedizione&gt;" />
+              <mapsTo>Data_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Quantità_Prodotto&gt;{/Navi_Merci/Quantità_Prodotto_Ordine/text()}&lt;/Quantità_Prodotto&gt;" />
+              <mapsTo>Quantità_Prodotto</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Accetta_Ripianificazione&gt;{/E_Verifica_Spazio_Stiva/Accetta_Ripianificazione/text()}&lt;/Accetta_Ripianificazione&gt;" />
+              <mapsTo>Accetta_Ripianificazione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Spazio_Disponibile&gt;{/E_Verifica_Spazio_Stiva/Spazio_Disponibile/text()}&lt;/Spazio_Disponibile&gt;" />
+              <mapsTo>Spazio_Disponibile</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-a7792563-518f-4d72-85e0-26e0227f59e8</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="E_Verifica_Spazio_Stiva" />
+        </task>
+        <task id="F_Ripianifica_Richiesta">
+          <name>F_Ripianifica_Richiesta</name>
+          <flowsInto>
+            <nextElementRef id="E_Verifica_Spazio_Stiva" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Indirizzo_Spedizione&gt;{/Navi_Merci/Indirizzo_Spedizione/text()}&lt;/Indirizzo_Spedizione&gt;" />
+              <mapsTo>Indirizzo_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Data_Spedizione&gt;{/Navi_Merci/Data_Spedizione/text()}&lt;/Data_Spedizione&gt;" />
+              <mapsTo>Data_Spedizione</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Nuova_Data_Spedizione&gt;{/F_Ripianifica_Richiesta/Nuova_Data_Spedizione/text()}&lt;/Nuova_Data_Spedizione&gt;" />
+              <mapsTo>Nuova_Data_Spedizione</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="F_Ripianifica_Richiesta" />
+        </task>
+        <task id="G_Pianifica_Rotta">
+          <name>G_Pianifica_Rotta</name>
+          <flowsInto>
+            <nextElementRef id="H_Prepara_Fattura" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Indirizzo_Spedizione&gt;{/Navi_Merci/Indirizzo_Spedizione/text()}&lt;/Indirizzo_Spedizione&gt;" />
+              <mapsTo>Indirizzo_Spedizione</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Data_Consegna_Merce&gt;{/G_Pianifica_Rotta/Data_Consegna_Merce/text()}&lt;/Data_Consegna_Merce&gt;" />
+              <mapsTo>Data_Consegna_Merce</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-2a65c570-c328-412d-a639-ed415f86e894</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="G_Pianifica_Rotta" />
+        </task>
+        <task id="L_Rifiuta_Carico">
+          <name>L_Rifiuta_Carico</name>
+          <flowsInto>
+            <nextElementRef id="OutputCondition" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Indirizzo_Spedizione&gt;{/Navi_Merci/Indirizzo_Spedizione/text()}&lt;/Indirizzo_Spedizione&gt;" />
+              <mapsTo>Indirizzo_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Accetta_Ripianificazione&gt;{/Navi_Merci/Accetta_Ripianificazione/text()}&lt;/Accetta_Ripianificazione&gt;" />
+              <mapsTo>Accetta_Ripianificazione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Partita_Iva&gt;{/Navi_Merci/Partita_Iva_Ordine/text()}&lt;/Partita_Iva&gt;" />
+              <mapsTo>Partita_Iva</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Pagamento_Ricevuto&gt;{/Navi_Merci/Pagamento_Ricevuto/text()}&lt;/Pagamento_Ricevuto&gt;" />
+              <mapsTo>Pagamento_Ricevuto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Quantità_Prodotto&gt;{/Navi_Merci/Quantità_Prodotto_Ordine/text()}&lt;/Quantità_Prodotto&gt;" />
+              <mapsTo>Quantità_Prodotto</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="L_Rifiuta_Carico" />
+        </task>
+        <task id="H_Prepara_Fattura">
+          <name>H_Prepara_Fattura</name>
+          <flowsInto>
+            <nextElementRef id="I_Verifica_Pagamento" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="and" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Data_Consegna_Merce&gt;{/Navi_Merci/Data_Consegna_Merce/text()}&lt;/Data_Consegna_Merce&gt;" />
+              <mapsTo>Data_Consegna_Merce</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Indirizzo_Spedizione&gt;{/Navi_Merci/Indirizzo_Spedizione/text()}&lt;/Indirizzo_Spedizione&gt;" />
+              <mapsTo>Indirizzo_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Percentuale_Sconto&gt;{/Navi_Merci/Percentuale_Sconto/text()}&lt;/Percentuale_Sconto&gt;" />
+              <mapsTo>Percentuale_Sconto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Quantità_Prodotto&gt;{/Navi_Merci/Quantità_Prodotto_Ordine/text()}&lt;/Quantità_Prodotto&gt;" />
+              <mapsTo>Quantità_Prodotto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Partita_Iva&gt;{/Navi_Merci/Partita_Iva_Ordine/text()}&lt;/Partita_Iva&gt;" />
+              <mapsTo>Partita_Iva</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;PercentualeExtra_Spedizione&gt;{/Navi_Merci/PercentualeExtra_Spedizione/text()}&lt;/PercentualeExtra_Spedizione&gt;" />
+              <mapsTo>PercentualeExtra_Spedizione</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Importo_Da_Pagare&gt;{/H_Prepara_Fattura/Importo_Da_Pagare/text()}&lt;/Importo_Da_Pagare&gt;" />
+              <mapsTo>Importo_Da_Pagare</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-0fa42175-95ad-4b98-9ec7-628c1669283a</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="H_Prepara_Fattura" />
+        </task>
+        <task id="I_Verifica_Pagamento">
+          <name>I_Verifica_Pagamento</name>
+          <flowsInto>
+            <nextElementRef id="M_Accetta_Carico" />
+            <predicate ordering="1">/Navi_Merci/Pagamento_Ricevuto/text()= 'true'</predicate>
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="L_Rifiuta_Carico" />
+            <isDefaultFlow />
+          </flowsInto>
+          <join code="xor" />
+          <split code="xor" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Importo_Da_Pagare&gt;{/Navi_Merci/Importo_Da_Pagare/text()}&lt;/Importo_Da_Pagare&gt;" />
+              <mapsTo>Importo_Da_Pagare</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Pagamento_Ricevuto&gt;{/I_Verifica_Pagamento/Pagamento_Ricevuto/text()}&lt;/Pagamento_Ricevuto&gt;" />
+              <mapsTo>Pagamento_Ricevuto</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="I_Verifica_Pagamento" />
+        </task>
+        <task id="M_Accetta_Carico">
+          <name>M_Accetta_Carico</name>
+          <flowsInto>
+            <nextElementRef id="O_Spedizione" />
+          </flowsInto>
+          <flowsInto>
+            <nextElementRef id="N_Notifica_Partenza_Spedizione" />
+          </flowsInto>
+          <join code="and" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Data_Consegna_Merce&gt;{/Navi_Merci/Data_Consegna_Merce/text()}&lt;/Data_Consegna_Merce&gt;" />
+              <mapsTo>Data_Consegna_Merce</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Indirizzo_Spedizione&gt;{/Navi_Merci/Indirizzo_Spedizione/text()}&lt;/Indirizzo_Spedizione&gt;" />
+              <mapsTo>Indirizzo_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Prodotto&gt;{/Navi_Merci/Nome_Prodotto_Ordine/text()}&lt;/Nome_Prodotto&gt;" />
+              <mapsTo>Nome_Prodotto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Partita_Iva&gt;{/Navi_Merci/Partita_Iva_Ordine/text()}&lt;/Partita_Iva&gt;" />
+              <mapsTo>Partita_Iva</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Pagamento_Ricevuto&gt;{/Navi_Merci/Pagamento_Ricevuto/text()}&lt;/Pagamento_Ricevuto&gt;" />
+              <mapsTo>Pagamento_Ricevuto</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="M_Accetta_Carico" />
+        </task>
+        <task id="N_Notifica_Partenza_Spedizione">
+          <name>N_Notifica_Partenza_Spedizione</name>
+          <flowsInto>
+            <nextElementRef id="P_Spedizione_Partita" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Data_Consegna_Merce&gt;{/Navi_Merci/Data_Consegna_Merce/text()}&lt;/Data_Consegna_Merce&gt;" />
+              <mapsTo>Data_Consegna_Merce</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Prodotto&gt;{/Navi_Merci/Nome_Prodotto_Ordine/text()}&lt;/Nome_Prodotto&gt;" />
+              <mapsTo>Nome_Prodotto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Partita_Iva&gt;{/Navi_Merci/Partita_Iva_Ordine/text()}&lt;/Partita_Iva&gt;" />
+              <mapsTo>Partita_Iva</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Importo_Pagato&gt;{/Navi_Merci/Importo_Da_Pagare/text()}&lt;/Importo_Pagato&gt;" />
+              <mapsTo>Importo_Pagato</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;E-Mail_Spedizione&gt;{/N_Notifica_Partenza_Spedizione/E-Mail_Spedizione/text()}&lt;/E-Mail_Spedizione&gt;" />
+              <mapsTo>E-Mail_Spedizione</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="N_Notifica_Partenza_Spedizione" />
+        </task>
+        <task id="O_Spedizione">
+          <name>O_Spedizione</name>
+          <flowsInto>
+            <nextElementRef id="P_Spedizione_Partita" />
+          </flowsInto>
+          <join code="xor" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Data_Consegna_Merce&gt;{/Navi_Merci/Data_Consegna_Merce/text()}&lt;/Data_Consegna_Merce&gt;" />
+              <mapsTo>Data_Consegna_Merce</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Prodotto&gt;{/Navi_Merci/Nome_Prodotto_Ordine/text()}&lt;/Nome_Prodotto&gt;" />
+              <mapsTo>Nome_Prodotto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Spedizione_Assicurata&gt;{/Navi_Merci/Spedizione_Assicurata/text()}&lt;/Spedizione_Assicurata&gt;" />
+              <mapsTo>Spedizione_Assicurata</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Quantità_Prodotto&gt;{/Navi_Merci/Quantità_Prodotto_Ordine/text()}&lt;/Quantità_Prodotto&gt;" />
+              <mapsTo>Quantità_Prodotto</mapsTo>
+            </mapping>
+          </startingMappings>
+          <completedMappings>
+            <mapping>
+              <expression query="&lt;Orario_Carico_Stiva&gt;{/O_Spedizione/Orario_Carico_Stiva/text()}&lt;/Orario_Carico_Stiva&gt;" />
+              <mapsTo>Orario_Carico_Stiva</mapsTo>
+            </mapping>
+          </completedMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-a7792563-518f-4d72-85e0-26e0227f59e8</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="O_Spedizione" />
+        </task>
+        <task id="P_Spedizione_Partita">
+          <name>P_Spedizione_Partita</name>
+          <flowsInto>
+            <nextElementRef id="OutputCondition" />
+          </flowsInto>
+          <join code="and" />
+          <split code="and" />
+          <startingMappings>
+            <mapping>
+              <expression query="&lt;Data_Consegna_Merce&gt;{/Navi_Merci/Data_Consegna_Merce/text()}&lt;/Data_Consegna_Merce&gt;" />
+              <mapsTo>Data_Consegna_Merce</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Indirizzo_Spedizione&gt;{/Navi_Merci/Indirizzo_Spedizione/text()}&lt;/Indirizzo_Spedizione&gt;" />
+              <mapsTo>Indirizzo_Spedizione</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Importo_Pagato&gt;{/Navi_Merci/Importo_Da_Pagare/text()}&lt;/Importo_Pagato&gt;" />
+              <mapsTo>Importo_Pagato</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Quantità_Prodotto&gt;{/Navi_Merci/Quantità_Prodotto_Ordine/text()}&lt;/Quantità_Prodotto&gt;" />
+              <mapsTo>Quantità_Prodotto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Orario_Carico_Stiva&gt;{/Navi_Merci/Orario_Carico_Stiva/text()}&lt;/Orario_Carico_Stiva&gt;" />
+              <mapsTo>Orario_Carico_Stiva</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Nome_Prodotto&gt;{/Navi_Merci/Nome_Prodotto_Ordine/text()}&lt;/Nome_Prodotto&gt;" />
+              <mapsTo>Nome_Prodotto</mapsTo>
+            </mapping>
+            <mapping>
+              <expression query="&lt;Partita_Iva&gt;{/Navi_Merci/Partita_Iva_Ordine/text()}&lt;/Partita_Iva&gt;" />
+              <mapsTo>Partita_Iva</mapsTo>
+            </mapping>
+          </startingMappings>
+          <resourcing>
+            <offer initiator="system">
+              <distributionSet>
+                <initialSet>
+                  <role>RO-4f22fc62-afc9-4080-ae32-29207d348007</role>
+                  <role>RO-fb42d983-2845-4244-8fe3-8913d0712b01</role>
+                </initialSet>
+              </distributionSet>
+            </offer>
+            <allocate initiator="user" />
+            <start initiator="user" />
+          </resourcing>
+          <decomposesTo id="P_Spedizione_Partita" />
+        </task>
+        <outputCondition id="OutputCondition" />
+      </processControlElements>
+    </decomposition>
+    <decomposition id="A_Richiesta_Trasporto" xsi:type="WebServiceGatewayFactsType">
+      <outputParam>
+        <index>0</index>
+        <name>Partita_Iva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>1</index>
+        <name>Nome_Prodotto</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>2</index>
+        <name>Quantità_Prodotto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>3</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>4</index>
+        <name>Spedizione_Assicurata</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>5</index>
+        <name>Data_Spedizione</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="B_Identificazione_Cliente" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Partita_Iva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>1</index>
+        <name>Nuovo_Cliente</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="C_Spedizione_Assicurata" xsi:type="WebServiceGatewayFactsType">
+      <outputParam>
+        <index>0</index>
+        <name>PercentualeExtra_Spedizione</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="D_Sconto_Fedeltà" xsi:type="WebServiceGatewayFactsType">
+      <outputParam>
+        <index>0</index>
+        <name>Percentuale_Sconto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="E_Verifica_Spazio_Stiva" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>1</index>
+        <name>Quantità_Prodotto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Data_Spedizione</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Nuova_Data_Spedizione</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>0</index>
+        <name>Spazio_Disponibile</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <outputParam>
+        <index>4</index>
+        <name>Accetta_Ripianificazione</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="F_Ripianifica_Richiesta" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Data_Spedizione</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>2</index>
+        <name>Nuova_Data_Spedizione</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="G_Pianifica_Rotta" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>1</index>
+        <name>Data_Consegna_Merce</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="H_Prepara_Fattura" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Partita_Iva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Quantità_Prodotto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Data_Consegna_Merce</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Percentuale_Sconto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>5</index>
+        <name>PercentualeExtra_Spedizione</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>6</index>
+        <name>Importo_Da_Pagare</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="I_Verifica_Pagamento" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Importo_Da_Pagare</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>1</index>
+        <name>Pagamento_Ricevuto</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="L_Rifiuta_Carico" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Partita_Iva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Quantità_Prodotto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Accetta_Ripianificazione</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Pagamento_Ricevuto</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="M_Accetta_Carico" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Partita_Iva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Prodotto</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Pagamento_Ricevuto</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Data_Consegna_Merce</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="N_Notifica_Partenza_Spedizione" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Partita_Iva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Nome_Prodotto</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Data_Consegna_Merce</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Importo_Pagato</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>3</index>
+        <name>E-Mail_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="O_Spedizione" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Nome_Prodotto</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Quantità_Prodotto</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Spedizione_Assicurata</name>
+        <type>boolean</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Data_Consegna_Merce</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <outputParam>
+        <index>4</index>
+        <name>Orario_Carico_Stiva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+        <defaultValue />
+      </outputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+    <decomposition id="P_Spedizione_Partita" xsi:type="WebServiceGatewayFactsType">
+      <inputParam>
+        <index>0</index>
+        <name>Data_Consegna_Merce</name>
+        <type>date</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>1</index>
+        <name>Partita_Iva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>2</index>
+        <name>Nome_Prodotto</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>3</index>
+        <name>Quantità_Prodotto</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>4</index>
+        <name>Indirizzo_Spedizione</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>5</index>
+        <name>Importo_Pagato</name>
+        <type>float</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <inputParam>
+        <index>6</index>
+        <name>Orario_Carico_Stiva</name>
+        <type>string</type>
+        <namespace>http://www.w3.org/2001/XMLSchema</namespace>
+      </inputParam>
+      <externalInteraction>manual</externalInteraction>
+    </decomposition>
+  </specification>
+  <layout>
+    <locale language="it" country="IT"/>
+    <specification id="Navi_Merci">
+      <size w="103" h="28"/>
+      <net id="Navi_Merci">
+        <bounds x="-38" y="0" w="1809" h="651"/>
+        <frame x="0" y="0" w="1303" h="669"/>
+        <viewport x="0" y="0" w="1303" h="669"/>
+        <scale>1.4470800388403386</scale>
+        <vertex id="OutputCondition">
+          <attributes>
+            <bounds x="1.204" y="288" w="32" h="32"/>
+          </attributes>
+        </vertex>
+        <vertex id="InputCondition">
+          <attributes>
+            <bounds x="8" y="328" w="32" h="32"/>
+          </attributes>
+        </vertex>
+        <container id="N_Notifica_Partenza_Spedizione">
+          <vertex>
+            <attributes>
+              <bounds x="932" y="243" w="33" h="33"/>
+              <backgroundColor>-10027264</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="851" y="278" w="198" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="H_Prepara_Fattura">
+          <vertex>
+            <attributes>
+              <bounds x="588" y="288" w="32" h="32"/>
+              <backgroundColor>-256</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="548" y="320" w="117" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="L_Rifiuta_Carico">
+          <vertex>
+            <attributes>
+              <bounds x="940" y="144" w="32" h="32"/>
+              <backgroundColor>-39424</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="900" y="176" w="105" h="21"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_join">
+            <position>12</position>
+            <attributes>
+              <bounds x="930" y="144" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="F_Ripianifica_Richiesta">
+          <vertex>
+            <attributes>
+              <bounds x="544" y="39" w="32" h="33"/>
+              <backgroundColor>-65536</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="492" y="69" w="142" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="B_Identificazione_Cliente">
+          <vertex>
+            <attributes>
+              <bounds x="140" y="368" w="32" h="32"/>
+              <backgroundColor>-13421569</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="86" y="399" w="153" h="20"/>
+            </attributes>
+          </label>
+          <decorator type="OR_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="171" y="368" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="E_Verifica_Spazio_Stiva">
+          <vertex>
+            <attributes>
+              <bounds x="392" y="284" w="32" h="32"/>
+              <backgroundColor>-3407872</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="331" y="318" w="150" h="20"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="423" y="284" w="11" h="32"/>
+            </attributes>
+          </decorator>
+          <decorator type="OR_join">
+            <position>12</position>
+            <attributes>
+              <bounds x="382" y="284" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="O_Spedizione">
+          <vertex>
+            <attributes>
+              <bounds x="935" y="336" w="33" h="33"/>
+              <backgroundColor>-10027264</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="900" y="370" w="99" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="C_Spedizione_Assicurata">
+          <vertex>
+            <attributes>
+              <bounds x="260" y="260" w="32" h="32"/>
+              <backgroundColor>-6684673</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="201" y="289" w="154" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="D_Sconto_Fedeltà">
+          <vertex>
+            <attributes>
+              <bounds x="284" y="368" w="32" h="32"/>
+              <backgroundColor>-6684673</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="244" y="400" w="113" h="21"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="P_Spedizione_Partita">
+          <vertex>
+            <attributes>
+              <bounds x="1.081" y="301" w="33" h="33"/>
+              <backgroundColor>-10027264</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="1.030" y="336" w="128" h="20"/>
+            </attributes>
+          </label>
+          <decorator type="AND_join">
+            <position>12</position>
+            <attributes>
+              <bounds x="1.071" y="301" w="12" h="33"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="M_Accetta_Carico">
+          <vertex>
+            <attributes>
+              <bounds x="776" y="308" w="33" h="33"/>
+              <backgroundColor>-13382656</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="741" y="336" w="117" h="20"/>
+            </attributes>
+          </label>
+          <decorator type="AND_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="807" y="308" w="12" h="33"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="G_Pianifica_Rotta">
+          <vertex>
+            <attributes>
+              <bounds x="500" y="288" w="32" h="32"/>
+              <backgroundColor>-65536</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="460" y="318" w="110" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <container id="I_Verifica_Pagamento">
+          <vertex>
+            <attributes>
+              <bounds x="684" y="284" w="32" h="32"/>
+              <backgroundColor>-205</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="640" y="316" w="133" h="21"/>
+            </attributes>
+          </label>
+          <decorator type="XOR_split">
+            <position>13</position>
+            <attributes>
+              <bounds x="715" y="284" w="11" h="32"/>
+            </attributes>
+          </decorator>
+        </container>
+        <container id="A_Richiesta_Trasporto">
+          <vertex>
+            <attributes>
+              <bounds x="80" y="268" w="32" h="32"/>
+              <backgroundColor>-13418497</backgroundColor>
+            </attributes>
+          </vertex>
+          <label>
+            <attributes>
+              <bounds x="29" y="301" w="141" h="20"/>
+            </attributes>
+          </label>
+        </container>
+        <flow source="B_Identificazione_Cliente" target="E_Verifica_Spazio_Stiva">
+          <ports in="2" out="2"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="I_Verifica_Pagamento" target="M_Accetta_Carico">
+          <ports in="2" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="M_Accetta_Carico" target="O_Spedizione">
+          <ports in="3" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+            <points>
+              <value x="829" y="331,25"/>
+              <value x="940" y="377,5"/>
+            </points>
+          </attributes>
+        </flow>
+        <flow source="B_Identificazione_Cliente" target="C_Spedizione_Assicurata">
+          <ports in="1" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="B_Identificazione_Cliente" target="D_Sconto_Fedeltà">
+          <ports in="3" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="C_Spedizione_Assicurata" target="E_Verifica_Spazio_Stiva">
+          <ports in="13" out="1"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="E_Verifica_Spazio_Stiva" target="L_Rifiuta_Carico">
+          <ports in="2" out="1"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="N_Notifica_Partenza_Spedizione" target="P_Spedizione_Partita">
+          <ports in="13" out="2"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="I_Verifica_Pagamento" target="L_Rifiuta_Carico">
+          <ports in="2" out="3"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="H_Prepara_Fattura" target="I_Verifica_Pagamento">
+          <ports in="13" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="E_Verifica_Spazio_Stiva" target="F_Ripianifica_Richiesta">
+          <ports in="2" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="G_Pianifica_Rotta" target="H_Prepara_Fattura">
+          <ports in="13" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="A_Richiesta_Trasporto" target="B_Identificazione_Cliente">
+          <ports in="13" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="F_Ripianifica_Richiesta" target="E_Verifica_Spazio_Stiva">
+          <ports in="13" out="4"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+            <points>
+              <value x="537" y="115,75"/>
+              <value x="544" y="24"/>
+              <value x="276" y="32"/>
+              <value x="407" y="200"/>
+            </points>
+          </attributes>
+        </flow>
+        <flow source="E_Verifica_Spazio_Stiva" target="G_Pianifica_Rotta">
+          <ports in="2" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="P_Spedizione_Partita" target="OutputCondition">
+          <ports in="13" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="InputCondition" target="A_Richiesta_Trasporto">
+          <ports in="13" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="D_Sconto_Fedeltà" target="E_Verifica_Spazio_Stiva">
+          <ports in="13" out="3"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="O_Spedizione" target="P_Spedizione_Partita">
+          <ports in="13" out="3"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="M_Accetta_Carico" target="N_Notifica_Partenza_Spedizione">
+          <ports in="1" out="12"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+        <flow source="L_Rifiuta_Carico" target="OutputCondition">
+          <ports in="13" out="10"/>
+          <attributes>
+            <lineStyle>11</lineStyle>
+          </attributes>
+        </flow>
+      </net>
+    </specification>
+  </layout>
+</specificationSet>
